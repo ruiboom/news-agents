@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  const sections = Array.from(new Set(all.map(a => a.data.section)));
+  return sections.map(section => ({
+    params: { section },
+    props: { articles: all.filter(a => a.data.section === section).sort(
+      (a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime()
+    ) },
+  }));
+}
+
+const { section } = Astro.params;
+const { articles } = Astro.props as { articles: any[] };
+---
+<Base title={`${section} — The Edition`}>
+  <h1 style="text-transform: capitalize; border-bottom: 2px solid var(--fg); padding-bottom: 0.5rem;">{section}</h1>
+  <section class="homepage">
+    <div class="primary-column">
+      {articles.slice(0, 2).map(a => <Card entry={a} variant="hero-secondary" />)}
+    </div>
+    <aside class="secondary-column">
+      {articles.slice(2).map(a => <Card entry={a} variant="card" />)}
+    </aside>
+  </section>
+</Base>

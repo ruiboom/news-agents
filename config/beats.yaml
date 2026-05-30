@@ -1,0 +1,32 @@
+beats:
+  - id: world
+    name: World
+    priority: 1
+    section_prefix: world
+    description: Major international developments, diplomacy, conflict, global events.
+  - id: technology
+    name: Technology
+    priority: 2
+    section_prefix: tech
+    description: Software, hardware, AI, platforms, internet policy, digital culture.
+  - id: business
+    name: Business
+    priority: 3
+    section_prefix: biz
+    description: Markets, companies, economy, industry moves, earnings.
+  - id: science
+    name: Science
+    priority: 4
+    section_prefix: sci
+    description: Research, space, medicine, environment, physics, biology.
+  - id: culture
+    name: Culture
+    priority: 5
+    section_prefix: culture
+    description: Arts, film, music, books, television, cultural criticism.
+
+edition:
+  default_beats: [world, technology, business, science, culture]
+  max_stories_per_edition: 12
+  max_stories_per_beat: 3
+  target_section_balance: true

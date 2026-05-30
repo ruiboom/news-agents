@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+
+const articles = await getCollection('articles');
+articles.sort((a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime());
+
+const byslot = (slot: string) => articles.filter(a => a.data.homepage_slot === slot);
+const heroPrimary = byslot('hero_primary')[0];
+const heroSecondary = byslot('hero_secondary').slice(0, 2);
+const leadSection = byslot('lead_section').slice(0, 3);
+const standardCards = byslot('standard_card');
+
+const placed = new Set([
+  heroPrimary?.slug,
+  ...heroSecondary.map((a) => a.slug),
+  ...leadSection.map((a) => a.slug),
+  ...standardCards.map((a) => a.slug),
+].filter(Boolean));
+const overflow = articles.filter(a => !placed.has(a.slug));
+---
+<Base title="The Edition">
+  {articles.length === 0 ? (
+    <section class="empty-state">
+      <h2>No stories yet</h2>
+      <p>Run <code>python -m newsroom.orchestrator</code> to publish today's edition.</p>
+    </section>
+  ) : (
+    <section class="homepage">
+      <div class="primary-column">
+        {heroPrimary && <Card entry={heroPrimary} variant="hero-primary" />}
+        {heroSecondary.map(a => <Card entry={a} variant="hero-secondary" />)}
+        {leadSection.map(a => <Card entry={a} variant="lead-section-item" />)}
+      </div>
+      <aside class="secondary-column">
+        {standardCards.map(a => <Card entry={a} variant="card" />)}
+        {overflow.map(a => <Card entry={a} variant="card" />)}
+      </aside>
+    </section>
+  )}
+</Base>

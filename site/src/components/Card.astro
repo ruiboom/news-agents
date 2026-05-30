@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'articles'>; variant?: 'hero-primary' | 'hero-secondary' | 'card' | 'lead-section-item' }
+const { entry, variant = 'card' } = Astro.props;
+const { headline, section, teaser, standfirst, hero_image } = entry.data;
+const href = `/${section}/${entry.slug}`;
+const heading = variant === 'hero-primary' ? 'h2' : variant === 'hero-secondary' ? 'h3' : 'h3';
+const Tag = heading as any;
+---
+<article class={variant}>
+  <a href={href}>
+    {hero_image?.src && (variant === 'hero-primary' || variant === 'hero-secondary') && (
+      <img src={hero_image.src} alt={hero_image.alt} loading="lazy" />
+    )}
+    <span class="section-label">{section}</span>
+    <Tag>{headline}</Tag>
+    <p class="teaser">{teaser ?? standfirst}</p>
+  </a>
+</article>

@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+site/dist/
+site/.astro/
+logs/*.jsonl
+!logs/.gitkeep
+stories/*.json
+!stories/.gitkeep
+archive/*
+!archive/.gitkeep
+.DS_Store

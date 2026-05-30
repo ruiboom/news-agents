@@ -1,0 +1,35 @@
+pitch:
+  min_confidence: 0.5
+  freshness_acceptable: [within_1h, within_12h, within_24h, within_72h]
+  freshness_brief_only: [older]
+
+research_packet:
+  required_fields: [working_headline, summary, why_it_matters, key_facts, sources, freshness, confidence, recommendation]
+  min_sources: 1
+  min_primary_or_high_sources: 1
+
+writer:
+  max_fact_queries_pre_publish: 0
+
+headline_length:
+  homepage_hero: {min: 40, max: 75}
+  standard_card: {min: 35, max: 65}
+  article_page:  {max: 90}
+
+qa:
+  publish_verdicts: [PASS, PASS_WITH_MINOR_FIXES]
+  block_on:
+    - unsupported_key_claim
+    - major_contradiction
+    - missing_approval
+    - missing_required_metadata
+    - unlicensed_visual
+    - broken_rendering
+    - critical_source_link_failure
+
+formats:
+  standard_news: {min_words: 500, max_words: 900}
+  news_brief:    {min_words: 120, max_words: 250}
+  explainer:     {min_words: 700, max_words: 1200}
+  roundup:       {min_words: 400, max_words: 900}
+  live_update:   {min_words: 80,  max_words: 300}

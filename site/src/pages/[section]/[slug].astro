@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map(entry => ({
+    params: { section: entry.data.section, slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: any };
+const { Content } = await render(entry);
+const { headline, standfirst, section, published_at, updated_at, hero_image, sources, unverified, qa_notes } = entry.data;
+const date = new Date(published_at).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' });
+---
+<Base title={headline} description={standfirst}>
+  <article class="article">
+    <span class="section-label">{section}</span>
+    <h1>{headline}</h1>
+    <p class="standfirst">{standfirst}</p>
+    <div class="meta">
+      <time datetime={published_at}>{date}</time>
+      {updated_at && <span>Updated {new Date(updated_at).toLocaleDateString()}</span>}
+    </div>
+    {hero_image?.src && (
+      <figure class="hero-image">
+        <img src={hero_image.src} alt={hero_image.alt} />
+        <figcaption>
+          {hero_image.caption}
+          {hero_image.credit && <span> — {hero_image.credit}</span>}
+        </figcaption>
+      </figure>
+    )}
+    {unverified && unverified.length > 0 && (
+      <aside class="unverified-notice" role="note">
+        <strong>Editor's note:</strong> the following claims in this article could not be independently verified at publication time:
+        <ul>
+          {unverified.map((u: string) => <li>{u}</li>)}
+        </ul>
+      </aside>
+    )}
+    {qa_notes && qa_notes.length > 0 && (
+      <aside class="qa-notes" role="note">
+        <strong>QA notes:</strong> issues flagged by the standards check at publication time. The article has been published with these caveats.
+        <ul>
+          {qa_notes.map((n: any) => (
+            <li><span class={`qa-severity qa-severity-${n.severity}`}>{n.severity}</span> {n.message}</li>
+          ))}
+        </ul>
+      </aside>
+    )}
+    <div class="body">
+      <Content />
+    </div>
+    {sources.length > 0 && (
+      <section class="sources">
+        <h2 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Sources</h2>
+        <ul>
+          {sources.map((s: any) => (
+            <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span style="color: var(--muted)">({s.type}, {s.reliability})</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>

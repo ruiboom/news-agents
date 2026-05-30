@@ -1,0 +1,173 @@
+:root {
+  --fg: #1a1a1a;
+  --muted: #666;
+  --bg: #fafaf7;
+  --accent: #8b0000;
+  --border: #e5e5e0;
+  --max: 1100px;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+a { color: var(--fg); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.site-header {
+  border-bottom: 2px solid var(--fg);
+  padding: 1.25rem 1.5rem;
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  gap: 2rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.masthead {
+  font-family: ui-serif, Georgia, serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+main {
+  max-width: var(--max);
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.site-footer {
+  max-width: var(--max);
+  margin: 4rem auto 2rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Homepage */
+.homepage {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+@media (max-width: 780px) {
+  .homepage { grid-template-columns: 1fr; }
+}
+.hero-primary h2 { font-size: 2.25rem; line-height: 1.15; margin: 0.5rem 0; }
+.hero-secondary h3 { font-size: 1.5rem; line-height: 1.2; margin: 0.5rem 0; }
+.card h3 { font-size: 1.1rem; margin: 0.25rem 0; }
+
+.card, .hero-primary, .hero-secondary, .lead-section-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+}
+.teaser { color: var(--muted); font-size: 0.95rem; }
+
+/* Article */
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.article h1 {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  margin: 1rem 0 0.5rem;
+}
+.standfirst {
+  font-size: 1.2rem;
+  color: var(--muted);
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  margin: 1rem 0 2rem;
+}
+.article .meta {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.article .body p { font-size: 1.125rem; }
+.article .hero-image img { width: 100%; height: auto; display: block; }
+.article .hero-image figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-family: system-ui, sans-serif;
+}
+.article .sources {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+.article .sources li { margin-bottom: 0.35rem; }
+
+.unverified-notice {
+  background: #fff7e6;
+  border-left: 3px solid #d08a00;
+  padding: 0.85rem 1rem;
+  margin: 1.5rem 0 2rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  border-radius: 2px;
+}
+.unverified-notice strong { color: #7a4d00; }
+.unverified-notice ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.unverified-notice li { margin-bottom: 0.2rem; }
+
+.qa-notes {
+  background: #f4f7ff;
+  border-left: 3px solid #4a6cd0;
+  padding: 0.85rem 1rem;
+  margin: 1.5rem 0 2rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.95rem;
+  border-radius: 2px;
+}
+.qa-notes strong { color: #2c4a9e; }
+.qa-notes ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.qa-notes li { margin-bottom: 0.35rem; }
+.qa-severity {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+  font-weight: 600;
+}
+.qa-severity-low { background: #e6efff; color: #2c4a9e; }
+.qa-severity-medium { background: #fff2cc; color: #7a5c00; }
+.qa-severity-high { background: #ffd9d9; color: #8a1f1f; }
+
+.empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--muted);
+}
